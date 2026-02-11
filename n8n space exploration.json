@@ -1,0 +1,284 @@
+{
+  "name": "n8n space exploration",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "e0bdd850-00ac-4f8a-8273-609ca03a2c2c",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "390d0920-47dd-4304-9730-aa0b4aff9fdc",
+      "name": "Webhook",
+      "webhookId": "e0bdd850-00ac-4f8a-8273-609ca03a2c2c"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1s_s4jPOUlSXBn8plSkux1w8eZW_nJKIvuM9yG869oYQ",
+          "mode": "list",
+          "cachedResultName": "n8n space exploration",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1s_s4jPOUlSXBn8plSkux1w8eZW_nJKIvuM9yG869oYQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1s_s4jPOUlSXBn8plSkux1w8eZW_nJKIvuM9yG869oYQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.body.step1_fullName }}",
+            "Age": "={{ $json.body.step2_age }}\n",
+            "Email": "={{ $json.body.step3_email }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "0af58cc7-5f96-45cf-990c-358589ecb5d2",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p3qvWFV1AI0nfSrn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.nasa",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f98badaa-e763-4da9-bab9-d301571a42b8",
+      "name": "Get the astronomy picture of the day",
+      "credentials": {
+        "nasaApi": {
+          "id": "lQI8oCjKZqHQnUT6",
+          "name": "NASA account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "marikantigowthami99@gmail.com",
+        "subject": "space exploration",
+        "message": "Hi ,Here is your image.",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "983703a7-7bb7-48ca-ae50-b09ef5c60dfc",
+      "name": "Send a message",
+      "webhookId": "1e0f3323-41e2-4581-bad5-5a56003f8fce",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aESjYJzcyi9qFXJm",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1s_s4jPOUlSXBn8plSkux1w8eZW_nJKIvuM9yG869oYQ",
+          "mode": "list",
+          "cachedResultName": "n8n space exploration",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1s_s4jPOUlSXBn8plSkux1w8eZW_nJKIvuM9yG869oYQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1s_s4jPOUlSXBn8plSkux1w8eZW_nJKIvuM9yG869oYQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        176
+      ],
+      "id": "bcc131f5-8a63-43fd-a7e1-79ed9d3387f7",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p3qvWFV1AI0nfSrn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        32,
+        176
+      ],
+      "id": "6497e508-22a1-4a02-9600-d066e539bff8",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Test message",
+        "message": "Test message",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        176
+      ],
+      "id": "d834389c-a63d-4526-ad0a-405a15358b6d",
+      "name": "Send a message1",
+      "webhookId": "2cee4c42-2a02-4993-bc5e-15820747c5d6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aESjYJzcyi9qFXJm",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get the astronomy picture of the day",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the astronomy picture of the day": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1
+  },
+  "versionId": "ccba17cd-8e52-4bc2-a489-8e277cfbbcca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4227a75b6d46c5cf41f1d80deeb5cc32215e53da39ca428fb164beaeb5116f85"
+  },
+  "id": "fGPhvED3QbxujMS6gxEKI",
+  "tags": []
+}
